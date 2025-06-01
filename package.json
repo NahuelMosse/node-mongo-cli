@@ -2,11 +2,20 @@
   "name": "tp2",
   "version": "1.0.0",
   "description": "",
-  "main": "index.js",
+  "main": "app.js",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "keywords": [],
   "author": "",
-  "license": "ISC"
+  "license": "ISC",
+  "dependencies": {
+    "dotenv": "16.5.0",
+    "mongodb": "6.16.0",
+    "mongoose": "8.15.1",
+    "typescript": "5.8.3"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.29"
+  }
 }
