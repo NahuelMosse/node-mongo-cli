@@ -1,38 +1,48 @@
-import { getMongoClient } from "./db/mongo";
-import { District } from "./domain/district.domain";
-import { ClientRepository } from "./repositories/client.repository";
-import { DistrictRepository } from "./repositories/district.repository";
-import { ClientService } from "./services/client.service";
-import { DistrictService } from "./services/district.service";
+import inquirer from "inquirer";
+import { createCollections, createDb, dropDb } from "./db/mongo";
+
+enum menuValues {
+    CREATE_DB = "createDB",
+    DELETE_DB = "deleteDB",
+    CREATE_COLLECTIONS = "createCollections",
+    EXIT = "exit",
+}
 
 async function main() {
-  const dbClient = await getMongoClient();
-  const db = dbClient.db("mi_base");
-
-  const clientRepo = new ClientRepository(db);
-  const clientService = new ClientService(clientRepo);
-
-  const districtRepo = new DistrictRepository(db);
-  const districtService = new DistrictService(districtRepo);
-
-  // Demo: crear una localidad y un cliente
-  const districtExample = { name: "Morón", state: "Buenos Aires" } as District;
-  await districtService.create(districtExample);
-
-  const districts = await districtService.list();
-  const districtId = districts[0]._id!;
-
-  const clientExample = {
-    firstName: "Nahuel",
-    lastName: "Mosse",
-    email: "nahuelmosse@mail.com",
-    districtId: districtId.toString(),
-  };
-
-  await clientService.create(clientExample);
-
-  const clientes = await clientService.list();
-  console.log("Clientes:", clientes);
+    while (true) {
+        const { option } = await inquirer.prompt([
+            {
+                type: "list",
+                name: "option",
+                message: "Seleccioná una opción:",
+                choices: [
+                    { name: "Crear base de datos", value: menuValues.CREATE_DB },
+                    { name: "Eliminar base de datos", value: menuValues.DELETE_DB },
+                    { name: "Crear colecciones", value: menuValues.CREATE_COLLECTIONS },
+                    { name: "Salir", value: menuValues.EXIT }
+                ]
+            }
+        ]);
+        
+        switch (option) {
+            case menuValues.CREATE_DB: {
+                await createDb();
+                break;
+            }
+            case menuValues.DELETE_DB: {
+                await dropDb();
+                break;
+            }
+            case menuValues.CREATE_COLLECTIONS: {
+                await createCollections();
+                break;
+            }
+            case menuValues.EXIT: {
+                console.log("Saliendo...");
+                process.exit(0);
+            }
+        }
+    }
 }
 
 main();
