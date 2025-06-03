@@ -37,7 +37,7 @@ export async function dropDb(): Promise<void> {
 }
 
 export async function createCollections(): Promise<void> {
-  const collections = ['client', 'district'];
+  const collections = ['client', 'district', 'purchase', 'product'];
 
   for (const collection of collections) {
     await db.createCollection(collection);

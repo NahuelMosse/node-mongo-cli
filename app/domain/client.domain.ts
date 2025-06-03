@@ -5,5 +5,9 @@ export interface Client {
     firstName: string;
     lastName: string;
     email: string;
-    districtId: string;
+    address: {
+        street: string;
+        number: string;
+        districtId: string;
+    }
 }
