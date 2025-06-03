@@ -9,7 +9,7 @@ export class ClientService {
     private districtService: DistrictService
   ) {}
 
-  async create() {
+  async create(): Promise<Client | void> {
     const districts = await this.districtService.list();
 
     if (districts.length === 0) {
@@ -75,7 +75,7 @@ export class ClientService {
     return newClient;
   }
 
-  async modify() {
+  async modify(): Promise<Client | void> {
     const clients = await this.list();
 
     if (clients.length === 0) {
@@ -168,7 +168,7 @@ export class ClientService {
     return this.clientRepo.list();
   }
 
-  async delete() {
+  async delete(): Promise<string | void> {
     const clients = await this.list();
 
     if (clients.length === 0) {

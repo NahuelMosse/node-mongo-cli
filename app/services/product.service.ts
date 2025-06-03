@@ -5,7 +5,7 @@ import { ProductRepository } from "../repositories/product.repository";
 export class ProductService {
   constructor(private productRepo: ProductRepository) {}
 
-  async create() {
+  async create(): Promise<Product> {
     const productData = await inquirer.prompt([
       {
         type: "input",
@@ -46,7 +46,7 @@ export class ProductService {
     return newProduct;
   }
 
-  async modify() {
+  async modify(): Promise<Product | void> {
     const products = await this.list();
 
     if (products.length === 0) {
@@ -120,7 +120,7 @@ export class ProductService {
     return this.productRepo.list();
   }
 
-  async delete() {
+  async delete(): Promise<string | void> {
     const products = await this.list();
 
     if (products.length === 0) {

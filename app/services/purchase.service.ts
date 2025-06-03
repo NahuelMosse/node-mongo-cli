@@ -12,7 +12,7 @@ export class PurchaseService {
     private productService: ProductService
 ) {}
 
-  async create() {
+  async create(): Promise<Purchase | void> {
     const clients = await this.clientService.list();
     const products = await this.productService.list();
 
@@ -53,7 +53,7 @@ export class PurchaseService {
     return newPurchase;
   }
 
-  async modify() {
+  async modify(): Promise<Purchase | void> {
     const purchases = await this.purchaseRepo.list();
     if (purchases.length === 0) {
       console.log("No hay compras registradas.");
@@ -118,7 +118,7 @@ export class PurchaseService {
     return this.purchaseRepo.list();
   }
 
-  async delete() {
+  async delete(): Promise<string | void> {
     const purchases = await this.purchaseRepo.list();
 
     if (purchases.length === 0) {

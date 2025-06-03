@@ -5,7 +5,7 @@ import { DistrictRepository } from "../repositories/district.repository";
 export class DistrictService {
   constructor(private districtRepo: DistrictRepository) {}
 
-  async create() {
+  async create(): Promise<District> {
     const districtData = await inquirer.prompt([
       {
         type: "input",
@@ -31,7 +31,7 @@ export class DistrictService {
     return newDistrict;
   }
 
-  async modify() {
+  async modify(): Promise<District | void> {
     const districts = await this.list();
   
     if (districts.length === 0) {
@@ -88,7 +88,7 @@ export class DistrictService {
     return this.districtRepo.list();
   }
 
-  async delete() {
+  async delete(): Promise<string | void> {
     const districts = await this.list();
 
     if (districts.length === 0) {
