@@ -12,6 +12,13 @@ export class DistrictRepository {
     await this.collection.insertOne(district);
   }
 
+  async modify(id: string, district: Partial<District>): Promise<void> {
+    await this.collection.updateOne(
+      { _id: new ObjectId(id) },
+      { $set: district }
+    );
+  }
+
   async list(): Promise<District[]> {
     return this.collection.find().toArray() as Promise<District[]>;
   }

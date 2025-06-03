@@ -12,6 +12,13 @@ export class PurchaseRepository {
     await this.collection.insertOne(district);
   }
 
+  async modify(id: string, purchase: Partial<Purchase>): Promise<void> {
+    await this.collection.updateOne(
+    { _id: new ObjectId(id) },
+    { $set: purchase }
+    );
+  }
+
   async list(): Promise<Purchase[]> {
     return this.collection.find().toArray() as Promise<Purchase[]>;
   }

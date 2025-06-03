@@ -12,6 +12,13 @@ export class ClientRepository {
     await this.collection.insertOne(client);
   }
 
+  async modify(id: string, client: Partial<Client>): Promise<void> {
+    await this.collection.updateOne(
+      { _id: new ObjectId(id) },
+      { $set: client }
+    );
+  }
+
   async list(): Promise<Client[]> {
     return this.collection.find().toArray() as Promise<Client[]>;
   }
