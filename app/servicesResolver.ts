@@ -11,13 +11,22 @@ import { PurchaseService } from "./services/purchase.service";
 export const serviceRepo = async () => {
     const db = await getMongoDb();
 
+    const districtService = new DistrictService(new DistrictRepository(db));
+    const clientService = new ClientService(
+        new ClientRepository(db),
+        districtService
+    )
+    const productService = new ProductService(new ProductRepository(db));
+    const purchaseService = new PurchaseService(
+        new PurchaseRepository(db),
+        clientService,
+        productService
+    );
+
     return {
-        clientService: new ClientService(
-            new ClientRepository(db),
-            new DistrictService(new DistrictRepository(db))
-        ),
-        districtService: new DistrictService(new DistrictRepository(db)),
-        productService: new ProductService(new ProductRepository(db)),
-        purchaseService: new PurchaseService(new PurchaseRepository(db))
+        clientService,
+        districtService,
+        productService,
+        purchaseService
     }
 };

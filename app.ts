@@ -116,23 +116,107 @@ async function main() {
                 ]);
                 switch (action) {
                     case menuValues.LIST: {
-                        const clients = await districtService.list();
-                        console.log(clients);
+                        const district = await districtService.list();
+                        console.log(district);
                         break;
                     }
                     case menuValues.CREATE: {
-                        const newClient = await districtService.create();
-                        console.log("Cliente creado:", newClient);
+                        const newDistrict = await districtService.create();
+                        console.log("Localidad creada:", newDistrict);
                         break;
                     }
                     case menuValues.MODIFY: {
-                        const modifiedClient = await districtService.modify();
-                        console.log("Cliente modificado:", modifiedClient);
+                        const modifiedDistrict = await districtService.modify();
+                        console.log("Localidad modificada:", modifiedDistrict);
                         break;
                     }
                     case menuValues.DELETE: {
                         const id = await districtService.delete();
-                        console.log("Cliente eliminado:", id);
+                        console.log("Localidad eliminada:", id);
+                        break;
+                    }
+                    case menuValues.EXIT: {
+                        console.log("Saliendo...");
+                    }
+                }
+                break;
+            }
+            case menuValues.PRODUCTS: {
+                const { action } = await inquirer.prompt([
+                    {
+                        type: "list",
+                        name: "action",
+                        message: "Seleccioná una acción para Productos:",
+                        choices: [
+                            { name: "Listar", value: menuValues.LIST },
+                            { name: "Crear", value: menuValues.CREATE },
+                            { name: "Modificar", value: menuValues.MODIFY },
+                            { name: "Eliminar", value: menuValues.DELETE },
+                            { name: "Salir", value: menuValues.EXIT }
+                        ]
+                    }
+                ]);
+                switch (action) {
+                    case menuValues.LIST: {
+                        const products = await productService.list();
+                        console.log(products);
+                        break;
+                    }
+                    case menuValues.CREATE: {
+                        const newProduct = await productService.create();
+                        console.log("Producto creado:", newProduct);
+                        break;
+                    }
+                    case menuValues.MODIFY: {
+                        const modifiedProduct = await productService.modify();
+                        console.log("Producto modificado:", modifiedProduct);
+                        break;
+                    }
+                    case menuValues.DELETE: {
+                        const id = await productService.delete();
+                        console.log("Producto eliminado:", id);
+                        break;
+                    }
+                    case menuValues.EXIT: {
+                        console.log("Saliendo...");
+                    }
+                }
+                break;
+            }
+            case menuValues.PURCHASES: {
+                const { action } = await inquirer.prompt([
+                    {
+                        type: "list",
+                        name: "action",
+                        message: "Seleccioná una acción para Compras:",
+                        choices: [
+                            { name: "Listar", value: menuValues.LIST },
+                            { name: "Crear", value: menuValues.CREATE },
+                            { name: "Modificar", value: menuValues.MODIFY },
+                            { name: "Eliminar", value: menuValues.DELETE },
+                            { name: "Salir", value: menuValues.EXIT }
+                        ]
+                    }
+                ]);
+                switch (action) {
+                    case menuValues.LIST: {
+                        const purchase = await purchaseService.list();
+                        console.log(purchase);
+                        break;
+                    }
+                    case menuValues.CREATE: {
+                        const newPurchase = await purchaseService.create();
+                        console.log("Compra creada:", newPurchase);
+                        break;
+                    }
+                    case menuValues.MODIFY: {
+                        const modifiedPurchase = await purchaseService.modify();
+                        console.log("Compra modificada:", modifiedPurchase);
+                        break;
+                    }
+                    case menuValues.DELETE: {
+                        const id = await purchaseService.delete();
+                        console.log("Compra eliminada:", id);
                         break;
                     }
                     case menuValues.EXIT: {
